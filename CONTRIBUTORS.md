@@ -1,6 +1,6 @@
 # Contributors
 
 Add yourself at the end of the list, on one line, in this format:
-`- Your Full Name (@your-github-username)`
+`- Marouane Chiahni (@marouanechiahni)`
 
 - Taha Tehitah (@TahaTehitah), instructor
