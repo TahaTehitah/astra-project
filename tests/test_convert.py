@@ -1,6 +1,5 @@
 import pytest
 
-pytestmark = pytest.mark.skip(reason="TODO: delete this line when you start your ticket")
 
 
 def test_au_to_km(client):
