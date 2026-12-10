@@ -9,6 +9,8 @@ Rules:
 
 The full spec is in tests/test_planet_info.py
 """
+from urllib import request
+
 from flask import Blueprint, jsonify
 
 from app.planets_data import PLANETS
@@ -18,5 +20,7 @@ bp = Blueprint("planet_info", __name__)
 
 @bp.get("/api/planets/<name>")
 def planet_info(name):
-    # TODO: implement this endpoint, then delete this comment
-    return jsonify(error="not implemented"), 501
+    planet = name.lower()
+    if planet not in PLANETS:
+        return jsonify(error="planet not found"), 404
+    return jsonify(name=planet,**PLANETS[planet])
