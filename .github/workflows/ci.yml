@@ -52,7 +52,7 @@ jobs:
         run: python3 site/build.py
 
       - name: Upload the page
-        uses: actions/upload-pages-artifact@v5
+        uses: actions/upload-pages-artifact@v4
         with:
           path: _site
 
