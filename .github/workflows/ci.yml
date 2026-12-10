@@ -29,21 +29,11 @@ jobs:
       - name: Run the tests
         run: pytest -v
 
-  deploy:
+  build-page:
     # Only after the tests pass, and only on main: other branches never deploy.
     needs: test
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      pages: write # publish to GitHub Pages
-      id-token: write # prove to Pages that the deploy comes from this workflow
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    concurrency:
-      group: pages
-      cancel-in-progress: false # never stop a deploy halfway
     steps:
       - name: Get the code
         uses: actions/checkout@v5
@@ -56,6 +46,21 @@ jobs:
         with:
           path: _site
 
+  deploy:
+    # A separate job, as in GitHub's own Pages workflow: the deploy step can't
+    # always see an artifact uploaded a moment earlier in the same job.
+    needs: build-page
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write # publish to GitHub Pages
+      id-token: write # prove to Pages that the deploy comes from this workflow
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: pages
+      cancel-in-progress: false # never stop a deploy halfway
+    steps:
       - name: Publish to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
