@@ -1,8 +1,14 @@
 # Runs the tests on every push, on every branch.
 # The result shows as a green ✓ or red ✗ next to your commit and on your Pull Request.
+# On main only, when the tests pass, it also publishes the Mission Control page to GitHub Pages.
 name: CI
 
-on: push
+on:
+  push:
+  workflow_dispatch: # adds a "Run workflow" button in the Actions tab
+
+permissions:
+  contents: read
 
 jobs:
   test:
@@ -22,3 +28,34 @@ jobs:
 
       - name: Run the tests
         run: pytest -v
+
+  deploy:
+    # Only after the tests pass, and only on main: other branches never deploy.
+    needs: test
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write # publish to GitHub Pages
+      id-token: write # prove to Pages that the deploy comes from this workflow
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: pages
+      cancel-in-progress: false # never stop a deploy halfway
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v5
+
+      - name: Build the page
+        run: python3 site/build.py
+
+      - name: Upload the page
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+      - name: Publish to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

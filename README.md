@@ -34,6 +34,20 @@ Try it: http://127.0.0.1:5000/health and http://127.0.0.1:5000/api/hello?name=Ad
 | `GET /api/compare?a=earth&b=mars` | `app/features/compare.py` |
 | `GET` / `POST /api/crew` | `app/features/crew.py` |
 
+## Live page
+
+Every merge into `main` runs the tests, then publishes the **Mission Control page** to GitHub Pages:
+**https://tahatehitah.github.io/astra-project/**
+
+The page runs the code on `main` in your browser, with one card per endpoint. Your card turns **Live** when your Pull Request is merged.
+
+Preview the page on your computer:
+
+```bash
+python site/build.py
+python -m http.server 8000 --directory _site      # then open http://localhost:8000
+```
+
 ## Project layout
 
 ```
@@ -44,6 +58,7 @@ app/
 tests/
   conftest.py          test setup (don't edit)
   test_<feature>.py    the tests for each endpoint. They are the spec.
+site/                  the Mission Control page, published to GitHub Pages (don't edit)
 pytest.ini             test settings (don't edit)
-.github/workflows/     CI: runs the tests on every push
+.github/workflows/     CI: runs the tests on every push, and deploys the page from main
 ```

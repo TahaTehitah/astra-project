@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mission Control</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%9A%80%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="main.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div>
+      <p class="eyebrow" id="repo-name">Mission Control API</p>
+      <h1>Mission Control</h1>
+      <p class="lead">Every endpoint of the API, running in your browser from the code on <code>main</code>.
+        A card turns <strong>Live</strong> when its Pull Request is merged.</p>
+    </div>
+    <div class="progress" aria-live="polite">
+      <p id="progress-text">Counting live endpoints…</p>
+      <div class="bar" aria-hidden="true"><div class="bar-fill" id="progress-bar"></div></div>
+    </div>
+  </header>
+
+  <p class="boot" id="boot" role="status">Starting Python in your browser. The first visit takes a few seconds…</p>
+
+  <main class="cards" id="cards"></main>
+
+  <footer class="foot" id="foot"></footer>
+
+  <noscript><p class="boot error">This page needs JavaScript to run the API in your browser.</p></noscript>
+</body>
+</html>

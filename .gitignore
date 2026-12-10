@@ -5,6 +5,9 @@ __pycache__/
 venv/
 .pytest_cache/
 
+# Mission Control page, built by site/build.py
+_site/
+
 # Editors and OS
 .vscode/
 .idea/
