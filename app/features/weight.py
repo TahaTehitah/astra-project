@@ -19,5 +19,38 @@ bp = Blueprint("weight", __name__)
 
 @bp.get("/api/weight")
 def weight():
-    # TODO: implement this endpoint, then delete this comment
-    return jsonify(error="not implemented"), 501
+    kg = request.args.get("kg")
+
+    if kg is None:
+        return jsonify(error="kg is required"), 400
+
+    try:
+        kg = float(kg)
+    except (ValueError, TypeError):
+        return jsonify(error="kg must be a number"), 400
+
+    if kg < 0:
+        return jsonify(error="kg must be non-negative"), 400
+
+    planet = request.args.get("planet")
+
+    if not planet:
+        return jsonify(error="planet is required"), 400
+
+    planet = planet.lower()
+
+    if planet not in PLANETS:
+        return jsonify(error="unknown planet"), 404
+
+    earth_gravity = PLANETS["earth"]["gravity_ms2"]
+    planet_gravity = PLANETS[planet]["gravity_ms2"]
+
+    planet_kg = round(kg * planet_gravity / earth_gravity, 2)
+
+    return jsonify(
+        planet=planet,
+        earth_kg=kg,
+        planet_kg=planet_kg
+    ), 200
+
+
