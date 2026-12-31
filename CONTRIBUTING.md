@@ -98,4 +98,3 @@ Only change those **2 files**. Don't edit anyone else's files or the shared ones
 - [GitHub: Resolving a merge conflict](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/addressing-merge-conflicts/resolving-a-merge-conflict-using-the-command-line)
 - [Jira: Reference work items in your development work](https://support.atlassian.com/jira-software-cloud/docs/reference-issues-in-your-development-work/)
 - [Flask quickstart](https://flask.palletsprojects.com/en/stable/quickstart/) · [pytest getting started](https://docs.pytest.org/en/stable/getting-started.html)
-
