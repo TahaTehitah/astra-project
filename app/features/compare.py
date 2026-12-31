@@ -19,5 +19,21 @@ bp = Blueprint("compare", __name__)
 
 @bp.get("/api/compare")
 def compare():
-    # TODO: implement this endpoint, then delete this comment
-    return jsonify(error="not implemented"), 501
+    a = request.args.get("a")
+    b = request.args.get("b")
+
+    if not a or not b:
+        return jsonify(error="both a and b are required"), 400
+
+    if a not in PLANETS or b not in PLANETS:
+        return jsonify(error="unknown planet"), 404
+
+    distance_a = PLANETS[a]["distance_from_sun_mkm"]
+    distance_b = PLANETS[b]["distance_from_sun_mkm"]
+
+    return jsonify(
+        a=a,
+        b=b,
+        distance_mkm=round(abs(distance_a - distance_b), 2),
+        closer_to_sun=a if distance_a < distance_b else b,
+    )
